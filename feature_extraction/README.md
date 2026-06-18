@@ -26,18 +26,34 @@ python process_data.py --data_root ./data --save_path ./out
 
 ## 方式二：PDN 几何栅格（M1 / M6 / M8 / TM2）
 
-本仓库扩展特征，从 route DEF 的 `SPECIALNETS` 栅格化 PDN 走线，用于 MAVI_TSDE 主实验。
+本仓库扩展特征，从 route DEF 的 `SPECIALNETS` 栅格化 PDN 走线，用于 MAVI_TSDE 主实验。  
+N28 与 N14 使用各自的 DEF 目录，详见 [`pdn/README.md`](pdn/README.md)。
+
+**推荐配方**：
+
+| 工艺 | 组合 | 一键命令 |
+|------|------|----------|
+| **N28 ★** | M1 + M8 | `bash pdn/run_pipeline.sh pack n28_m1_m8` |
+| **N14 ★** | M1 + TM2 | `bash pdn/run_pipeline.sh pack n14_m1_tm2` |
+
+其他变体（消融 / 对比实验）：
+
+| 工艺 | 组合 | 一键命令 |
+|------|------|----------|
+| N28 | M1 + M6 | `bash pdn/run_pipeline.sh pack n28_m1_m6` |
+| N14 | M6 + TM2 | `bash pdn/run_pipeline.sh pack n14_m6_tm2` |
+
+单独提取某一层：
 
 ```bash
-# N28 主实验一键流水线
-bash pdn/run_m1_m8_pipeline.sh
+bash pdn/run_pipeline.sh extract m8 --node N28
+bash pdn/run_pipeline.sh extract tm2 --node N14
+bash pdn/run_pipeline.sh mask tm2
 ```
-
-详细 CLI、通道数与 `--task` 对照见 [`pdn/README.md`](pdn/README.md)。
 
 ## 打包为训练目录
 
-解压或提取完成后，在 `routability_ir_drop_prediction` 下执行：
+解压或提取完成后，在 `ir_drop_prediction` 下执行：
 
 ```bash
 python preprocess_scripts/generate_training_set.py \
@@ -51,5 +67,3 @@ python preprocess_scripts/generate_training_set.py \
 | 文件 | 说明 |
 |------|------|
 | `vis.py` | 将 `.npy` 特征可视化为 PNG |
-
-完整实验流程与论文对比：[`../routability_ir_drop_prediction/docs/FEATURE_EXTRACTION.md`](../routability_ir_drop_prediction/docs/FEATURE_EXTRACTION.md)

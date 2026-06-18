@@ -33,7 +33,7 @@
 | `mavi_tsde_m6_n14.json` | MAVI_TSDE | M1 + M6_m1mask + power | N14 M6 变体 |
 | `power_only_n14_mae.json` | MAVI_TSDE | 仅 power 24ch + L1Loss | 消融：验证 PDN 特征必要性 |
 
-N14 使用 `files/filtered/` 下对应 CSV（如 `test_N14_tm2.csv`）。
+标注 CSV 统一使用 `files/train_N14.csv`、`files/test_N14.csv`。
 
 ## 常用字段
 
@@ -54,5 +54,6 @@ N14 使用 `files/filtered/` 下对应 CSV（如 `test_N14_tm2.csv`）。
 python preprocess_scripts/generate_training_set.py --task IR_Drop_m1_m8 ...
 python preprocess_scripts/generate_training_set.py --task IR_Drop_m1_m6 ...
 python preprocess_scripts/generate_training_set.py --task IR_Drop_m1_tm2 ...
+python preprocess_scripts/generate_training_set.py --task IR_Drop_m6_tm2 ...
 python preprocess_scripts/generate_training_set.py --task IR_drop ...      # layout 26ch
 ```

@@ -3,7 +3,8 @@
 Each --task writes ``<save_path>/<task>/{feature,label}/`` with 256×256 .npy
 tiles ready for IRDropDataset.
 
-Supported tasks: IR_drop, IR_Drop_m1_m8, IR_Drop_m1_m6, IR_Drop_m1_tm2, M1_M8.
+Supported tasks: IR_drop, IR_Drop_m1_m8, IR_Drop_m1_m6, IR_Drop_m1_tm2,
+IR_Drop_m6_tm2, M1_M8.
 """
 import os
 import argparse
@@ -13,7 +14,8 @@ from scipy import ndimage
 from multiprocessing import Process
 
 IR_DROP_TASKS = (
-    'IR_drop', 'IR_Drop_m1_m8', 'IR_Drop_m1_m6', 'IR_Drop_m1_tm2', 'M1_M8',
+    'IR_drop', 'IR_Drop_m1_m8', 'IR_Drop_m1_m6', 'IR_Drop_m1_tm2',
+    'IR_Drop_m6_tm2', 'M1_M8',
 )
 
 
@@ -114,7 +116,7 @@ def parse_args():
 
     parser.add_argument("--task", default=None, type=str,
                         help='select from IR_drop, IR_Drop_m1_m8, IR_Drop_m1_m6, '
-                             'IR_Drop_m1_tm2 and M1_M8')
+                             'IR_Drop_m1_tm2, IR_Drop_m6_tm2 and M1_M8')
     parser.add_argument("--data_path", default='./data', type=str,
                         help='path to the decompressed dataset')
     parser.add_argument("--save_path", default='./data', type=str,
@@ -166,6 +168,17 @@ if __name__ == '__main__':
             'IR_drop_features_decompressed/power_t',
         ]
         label_list = ['IR_drop_features_decompressed/IR_drop']
+    elif args.task == 'IR_Drop_m6_tm2':
+        feature_list = [
+            'm6_features_decompressed/M6_stripe_m1mask',
+            'tm2_features_decompressed/TM2_stripe_m1mask',
+            'IR_drop_features_decompressed/power_i',
+            'IR_drop_features_decompressed/power_s',
+            'IR_drop_features_decompressed/power_sca',
+            'IR_drop_features_decompressed/power_all',
+            'IR_drop_features_decompressed/power_t',
+        ]
+        label_list = ['IR_drop_features_decompressed/IR_drop']
     elif args.task == 'M1_M8':
         feature_list = [
             'm1_features_decompressed/M1_followpin',
@@ -175,7 +188,7 @@ if __name__ == '__main__':
     else:
         raise ValueError(
             'Please specify --task from IR_drop, IR_Drop_m1_m8, IR_Drop_m1_m6, '
-            'IR_Drop_m1_tm2 and M1_M8')
+            'IR_Drop_m1_tm2, IR_Drop_m6_tm2 and M1_M8')
 
     name_list = get_sub_path(os.path.join(args.data_path, label_list[0]))
     name_list = sorted(name_list)

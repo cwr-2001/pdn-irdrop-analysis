@@ -52,11 +52,21 @@ pip install -r requirements.txt
 
 ### 2. 提取 PDN 特征（可选，使用 M1/M6/M8/TM2 实验时需要）
 
-```bash
-# 一键：DEF → M1+M8 特征 → 训练集打包（N28 主实验）
-bash feature_extraction/pdn/run_m1_m8_pipeline.sh
+**推荐**（与最优模型一致）：
 
-# 分步说明见 feature_extraction/pdn/README.md
+```bash
+# N28 ★ M1+M8（NRMS 0.0793）
+bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m8
+
+# N14 ★ M1+TM2（NRMS 0.1343）
+bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2
+```
+
+其他变体见 [`feature_extraction/pdn/README.md`](feature_extraction/pdn/README.md)。单独提取某一层：
+
+```bash
+bash feature_extraction/pdn/run_pipeline.sh extract m8 --node N28
+bash feature_extraction/pdn/run_pipeline.sh extract tm2 --node N14
 ```
 
 ### 3. 打包训练集

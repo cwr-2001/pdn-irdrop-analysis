@@ -19,7 +19,6 @@ import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 
 import numpy as np
 
@@ -316,36 +315,6 @@ def rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, spec: FeatureSpec):
     return density
 
 
-def rasterize_followpin(lines, gcell_size, gcell_x, gcell_y, layer: str = "M1"):
-    spec = FEATURE_SPECS["m1"] if layer == "M1" else FeatureSpec(
-        key=f"followpin_{layer}",
-        def_layer=layer,
-        shape="FOLLOWPIN",
-        feature_name=f"{layer}_followpin",
-        default_dst=Path("."),
-        description=f"{layer} FOLLOWPIN",
-        allow_zero_width=True,
-        allow_single_point=True,
-    )
-    return rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, spec)
-
-
-def rasterize_m1_followpin(lines, gcell_size, gcell_x, gcell_y):
-    return rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, FEATURE_SPECS["m1"])
-
-
-def rasterize_m6_stripe(lines, gcell_size, gcell_x, gcell_y):
-    return rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, FEATURE_SPECS["m6"])
-
-
-def rasterize_m8_stripe(lines, gcell_size, gcell_x, gcell_y):
-    return rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, FEATURE_SPECS["m8"])
-
-
-def rasterize_tm2_stripe(lines, gcell_size, gcell_x, gcell_y):
-    return rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, FEATURE_SPECS["tm2"])
-
-
 def save_feature(path: Path, data: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as f:
@@ -371,24 +340,6 @@ def extract_from_def(
     out_path = out_root / name / output_stem(def_path, spec)
     save_feature(out_path, density)
     return out_path
-
-
-def extract_m1_from_def(def_path: Path, out_root: Path, feature_name: str = "M1_followpin") -> Path:
-    return extract_from_def(def_path, out_root, FEATURE_SPECS["m1"], feature_name)
-
-
-def extract_m6_stripe_from_def(def_path: Path, out_root: Path, feature_name: str = "M6_stripe") -> Path:
-    return extract_from_def(def_path, out_root, FEATURE_SPECS["m6"], feature_name)
-
-
-def extract_m8_stripe_from_def(def_path: Path, out_root: Path, feature_name: str = "M8_stripe") -> Path:
-    return extract_from_def(def_path, out_root, FEATURE_SPECS["m8"], feature_name)
-
-
-def extract_tm2_stripe_from_def(
-    def_path: Path, out_root: Path, feature_name: str = "TM2_stripe"
-) -> Path:
-    return extract_from_def(def_path, out_root, FEATURE_SPECS["tm2"], feature_name)
 
 
 def collect_def_files(src: Path, pattern: str) -> list[Path]:
@@ -466,9 +417,9 @@ class MaskSpec:
     key: str
     label: str
     stripe_feature_name: str
+    stripe_key: str
     default_stripe_dir: Path
     default_out_dir: Path
-    rasterize_stripe: Callable
     extract_hint: str
 
 
@@ -477,27 +428,27 @@ MASK_SPECS: dict[str, MaskSpec] = {
         key="m6",
         label="M6",
         stripe_feature_name="M6_stripe",
+        stripe_key="m6",
         default_stripe_dir=Path("./data/m6_features_decompressed/M6_stripe"),
         default_out_dir=Path("./data/m6_features_decompressed/M6_stripe_m1mask"),
-        rasterize_stripe=rasterize_m6_stripe,
         extract_hint="pdn_features.py extract --feature m6",
     ),
     "m8": MaskSpec(
         key="m8",
         label="M8",
         stripe_feature_name="M8_stripe",
+        stripe_key="m8",
         default_stripe_dir=Path("./data/m8_features_decompressed/M8_stripe"),
         default_out_dir=Path("./data/m8_features_decompressed/M8_stripe_m1mask"),
-        rasterize_stripe=rasterize_m8_stripe,
         extract_hint="pdn_features.py extract --feature m8",
     ),
     "tm2": MaskSpec(
         key="tm2",
         label="TM2",
         stripe_feature_name="TM2_stripe",
+        stripe_key="tm2",
         default_stripe_dir=Path("./data/tm2_features_decompressed/TM2_stripe"),
         default_out_dir=Path("./data/tm2_features_decompressed/TM2_stripe_m1mask"),
-        rasterize_stripe=rasterize_tm2_stripe,
         extract_hint="pdn_features.py extract --feature tm2",
     ),
 }
@@ -510,18 +461,6 @@ def mask_by_m1(upper: np.ndarray, m1: np.ndarray, threshold: float = 0.0) -> np.
         raise ValueError(f"shape mismatch: upper={upper.shape} m1={m1.shape}")
     mask = m1 > threshold
     return (upper * mask).astype(np.float32)
-
-
-def mask_m6_by_m1(m6: np.ndarray, m1: np.ndarray, threshold: float = 0.0) -> np.ndarray:
-    return mask_by_m1(m6, m1, threshold)
-
-
-def mask_m8_by_m1(m8: np.ndarray, m1: np.ndarray, threshold: float = 0.0) -> np.ndarray:
-    return mask_by_m1(m8, m1, threshold)
-
-
-def mask_tm2_by_m1(tm2: np.ndarray, m1: np.ndarray, threshold: float = 0.0) -> np.ndarray:
-    return mask_by_m1(tm2, m1, threshold)
 
 
 def _coverage_stats(upper: np.ndarray, masked: np.ndarray, spec: MaskSpec) -> dict:
@@ -557,8 +496,9 @@ def mask_from_def(
 ) -> dict:
     lines = def_path.read_text(encoding="utf-8", errors="replace").splitlines()
     gcell_size, gcell_x, gcell_y = parse_gcell_grid(lines)
-    upper = spec.rasterize_stripe(lines, gcell_size, gcell_x, gcell_y).astype(np.float32)
-    m1 = rasterize_m1_followpin(lines, gcell_size, gcell_x, gcell_y).astype(np.float32)
+    stripe_spec = FEATURE_SPECS[spec.stripe_key]
+    upper = rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, stripe_spec).astype(np.float32)
+    m1 = rasterize_pdn(lines, gcell_size, gcell_x, gcell_y, FEATURE_SPECS["m1"]).astype(np.float32)
     masked = mask_by_m1(upper, m1, threshold)
     save_feature(out_path, masked)
     return _coverage_stats(upper, masked, spec)

@@ -5,9 +5,9 @@
 ## 包含内容
 
 - **MAVI 系列模型**：`MAVI` / `MAVI_Attention` / `MAVI_TSDE`
-- **PDN 几何特征**：M1 FOLLOWPIN、M6/M8 STRIPE、TM2
+- **PDN 几何特征**：M1 FOLLOWPIN、M6/M8 STRIPE、TM2（N28/N14 分工艺流水线）
 - **训练 / 评测 / 部署**：`ir_drop_prediction/`（FP16、TorchScript、ONNX）
-- **特征提取**：`feature_extraction/`（含 PDN 流水线脚本）
+- **特征提取**：`feature_extraction/pdn/pdn_features.py` + `run_pipeline.sh`
 - **9 套实验配置**与选模说明（`CHECKPOINTS.md`、`checkpoints/manifest.json`）
 
 ## 推荐模型
@@ -15,11 +15,18 @@
 | 场景 | 方法 | NRMS ↓ | 权重文件 |
 |------|------|--------|----------|
 | **N28 最优** | MAVI_TSDE + M1+M8 | 0.0793 | `mavi_tsde_m1_m8_n28.pth` |
-| **N14 最优** | MAVI_TSDE + TM2 | 0.1343 | `mavi_tsde_tm2_n14.pth` |
+| **N14 最优** | MAVI_TSDE + M1+TM2 | 0.1343 | `mavi_tsde_tm2_n14.pth` |
+
+## 推荐 PDN 提取流水线
+
+```bash
+bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m8   # N28 ★
+bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2  # N14 ★
+```
 
 ## 不含内容
 
-- **模型权重**（约 1.7 GB）：未随 Release 分发，请本地训练或联系作者获取
+- **模型权重**：未随 Release 分发，请本地训练或联系作者获取
 - **CircuitNet 数据集**：需从 [CircuitNet 官网](https://circuitnet.github.io/intro/download.html) 下载
 
 ## 快速开始

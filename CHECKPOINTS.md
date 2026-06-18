@@ -39,7 +39,7 @@
 
 - 实验目录：`irdrop_m1_tm2_n14`
 - TM2 特征在 N14 上显著优于 M1-only（0.1343 vs 0.1546）
-- 配置：`configs/mavi_tsde_tm2_n14.json`，CSV 为 `files/filtered/*_tm2.csv`
+- 配置：`configs/mavi_tsde_tm2_n14.json`
 
 ### 消融：`power_only_n14_mae`
 
@@ -92,8 +92,8 @@ python deploy/test_eval.py \
 | N28 M1 | `data/IR_drop_m1_followpin` | 同上 |
 | N28 M1+M8 | `data/IR_Drop_m1_m8` | 同上 |
 | N28 M1+M6 | `data/IR_Drop_m1_m6` | 同上 |
-| N14 M1 | `data/IR_drop_N14` | `files/filtered/train_N14.csv` |
-| N14 TM2 | `data/IR_Drop_m1_tm2` | `files/filtered/train_N14_tm2.csv` |
-| N14 M6 | `data/IR_Drop_m1_m6` | `files/filtered/train_N14_m6.csv` |
+| N14 M1 | `data/IR_drop_N14` | `files/train_N14.csv` |
+| N14 TM2 | `data/IR_Drop_m1_tm2` | 同上 |
+| N14 M6 | `data/IR_Drop_m1_m6` | 同上 |
 
 打包命令见 `preprocess_scripts/generate_training_set.py --help`。
