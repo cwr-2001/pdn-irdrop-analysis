@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """IR-Drop training and evaluation entry point.
 
 Usage:

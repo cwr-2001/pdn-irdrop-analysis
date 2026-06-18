@@ -1,48 +1,48 @@
 # PDN Geometry Feature Extraction (from Route DEF)
 
-从 CircuitNet route DEF 的 `SPECIALNETS` 提取 PDN 几何栅格特征。按 **工艺节点（N28 / N14）** 与 **PDN 组合** 组织流水线；各层也可单独提取。
+Rasterize PDN geometry from CircuitNet route DEF `SPECIALNETS` as spatial prior channels for IR-Drop models. Pipelines are organized by **process node (N28 / N14)** and **PDN combination**; individual layers can also be extracted alone.
 
-所有逻辑集中在 **`pdn_features.py`**，流水线入口为 **`run_pipeline.sh`**。
+All logic lives in **`pdn_features.py`**; **`run_pipeline.sh`** is the pipeline entry point.
 
-## 推荐配方 ★
+## Recommended recipes ★
 
-与仓库最优 checkpoint 对应，优先使用以下两条流水线：
+These match the best checkpoints in the repository:
 
 ```bash
-# N28 主实验（MAVI_TSDE + M1+M8，NRMS 0.0793）
+# N28 main experiment (MAVI_TSDE + M1+M8, NRMS 0.0793)
 bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m8
 
-# N14 最优（MAVI_TSDE + M1+TM2，NRMS 0.1343）
+# N14 best (MAVI_TSDE + M1+TM2, NRMS 0.1343)
 bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2
 ```
 
-| 工艺 | 组合 | pack 配方 | 打包 `--task` | PDN 通道 |
-|------|------|-----------|---------------|----------|
-| **N28 ★** | M1 + M8 | `n28_m1_m8` | `IR_Drop_m1_m8` | M1 + M8_m1mask + power（26ch） |
-| **N14 ★** | M1 + TM2 | `n14_m1_tm2` | `IR_Drop_m1_tm2` | M1 + TM2_m1mask + power（26ch） |
+| Node | Combo | Pack recipe | `--task` | Channels |
+|------|-------|-------------|----------|----------|
+| **N28 ★** | M1 + M8 | `n28_m1_m8` | `IR_Drop_m1_m8` | M1 + M8_m1mask + power (26ch) |
+| **N14 ★** | M1 + TM2 | `n14_m1_tm2` | `IR_Drop_m1_tm2` | M1 + TM2_m1mask + power (26ch) |
 
-## 其他变体
+## Other variants
 
-| 工艺 | 组合 | pack 配方 | 打包 `--task` | PDN 通道 |
-|------|------|-----------|---------------|----------|
-| N28 | M1 + M6 | `n28_m1_m6` | `IR_Drop_m1_m6` | M1 + M6_m1mask + power（26ch） |
-| N14 | M6 + TM2 | `n14_m6_tm2` | `IR_Drop_m6_tm2` | M6_m1mask + TM2_m1mask + power（26ch） |
+| Node | Combo | Pack recipe | `--task` | Channels |
+|------|-------|-------------|----------|----------|
+| N28 | M1 + M6 | `n28_m1_m6` | `IR_Drop_m1_m6` | M1 + M6_m1mask + power (26ch) |
+| N14 | M6 + TM2 | `n14_m6_tm2` | `IR_Drop_m6_tm2` | M6_m1mask + TM2_m1mask + power (26ch) |
 
-N28 / N14 使用各自的 route DEF 目录（见下方环境变量）。
+N28 and N14 use separate route DEF directories (see environment variables below).
 
-## 单层提取（CLI）
+## Single-layer CLI
 
-| 子命令 | `--feature` | DEF 规则 | 默认输出 |
-|--------|-------------|----------|----------|
+| Subcommand | `--feature` | DEF rule | Default output |
+|------------|-------------|----------|----------------|
 | `extract` | `m1` | `M1 ... SHAPE FOLLOWPIN` | `m1_features_decompressed/M1_followpin/` |
 | `extract` | `m8` | `M8 ... SHAPE STRIPE` | `m8_features_decompressed/M8_stripe/` |
 | `extract` | `m6` | `M6 ... SHAPE STRIPE` | `m6_features_decompressed/M6_stripe/` |
 | `extract` | `tm2` | `M7 ... SHAPE STRIPE` | `tm2_features_decompressed/TM2_stripe/` |
 | `mask` | `m6` / `m8` / `tm2` | — | `{layer}_stripe_m1mask/` |
 
-掩膜公式：`stripe_masked = stripe * 1(M1_followpin > threshold)`
+Mask formula: `stripe_masked = stripe * 1(M1_followpin > threshold)`
 
-## 准备 DEF
+## Prepare DEF files
 
 ```text
 data/DEF_extracted/
@@ -50,23 +50,23 @@ data/DEF_extracted/
 └── N14/DEF/    # CircuitNet-N14 route DEF
 ```
 
-若仅有一个 DEF 目录，可设置 `DEF_SRC` 作为 N28/N14 的回退路径。
+If you only have one DEF tree, set `DEF_SRC` as a fallback for both nodes.
 
-## 单独提取某一层
+## Extract a single layer
 
 ```bash
-# N28 工艺
+# N28
 bash feature_extraction/pdn/run_pipeline.sh extract m1  --node N28
 bash feature_extraction/pdn/run_pipeline.sh extract m8  --node N28
 bash feature_extraction/pdn/run_pipeline.sh mask m8
 
-# N14 工艺
+# N14
 bash feature_extraction/pdn/run_pipeline.sh extract m1  --node N14
 bash feature_extraction/pdn/run_pipeline.sh extract tm2 --node N14
 bash feature_extraction/pdn/run_pipeline.sh mask tm2
 ```
 
-等价的底层命令：
+Equivalent low-level command:
 
 ```bash
 python feature_extraction/pdn/pdn_features.py extract --feature m8 \
@@ -74,38 +74,38 @@ python feature_extraction/pdn/pdn_features.py extract --feature m8 \
   --dst ./data/m8_features_decompressed --jobs 8
 ```
 
-## 一键打包（extract + mask + pack）
+## One-shot pack (extract + mask + pack)
 
-推荐：
+Recommended:
 
 ```bash
 bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m8   # N28 ★ M1+M8
 bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2  # N14 ★ M1+TM2
 ```
 
-其他变体：
+Other variants:
 
 ```bash
 bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m6   # N28 M1+M6
 bash feature_extraction/pdn/run_pipeline.sh pack n14_m6_tm2  # N14 M6+TM2
 ```
 
-旧别名仍可用：`m1_m8` → `n28_m1_m8`，`m1_m6` → `n28_m1_m6`，`m1_tm2` → `n14_m1_tm2`。
+Legacy aliases: `m1_m8` → `n28_m1_m8`, `m1_m6` → `n28_m1_m6`, `m1_tm2` → `n14_m1_tm2`.
 
-## 环境变量
+## Environment variables
 
-| 变量 | 含义 |
-|------|------|
-| `DEF_SRC_N28` | N28 route DEF 目录（默认 `data/DEF_extracted/N28/DEF`） |
-| `DEF_SRC_N14` | N14 route DEF 目录（默认 `data/DEF_extracted/N14/DEF`） |
-| `DEF_SRC` | 上述两者均未设置时的回退路径 |
-| `DATA_ROOT` | 特征解压/输出根目录（默认 `data/`） |
-| `SAVE_ROOT` | 打包后训练集输出根目录 |
-| `JOBS` | 并行 worker 数 |
+| Variable | Meaning |
+|----------|---------|
+| `DEF_SRC_N28` | N28 route DEF dir (default `data/DEF_extracted/N28/DEF`) |
+| `DEF_SRC_N14` | N14 route DEF dir (default `data/DEF_extracted/N14/DEF`) |
+| `DEF_SRC` | Fallback when node-specific paths are unset |
+| `DATA_ROOT` | Feature output root (default `data/`) |
+| `SAVE_ROOT` | Packed training-set output root |
+| `JOBS` | Parallel worker count |
 
-## 手动打包
+## Manual packing
 
-还需 CircuitNet `IR_drop_features_decompressed/`（功耗 + 标签）：
+You also need CircuitNet `IR_drop_features_decompressed/` (power + labels):
 
 ```bash
 cd ir_drop_prediction

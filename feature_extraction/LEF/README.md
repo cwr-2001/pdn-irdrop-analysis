@@ -1,1 +1,5 @@
-You can get the LEF file we released (cicuitnet.lef) from Google Drive or Baidu Netdisk (/CircuitNet-N28/raw_data/LEF&DEF/circuitnet.lef)
+# LEF Files
+
+Download the released LEF file (`circuitnet.lef`) from Google Drive or Baidu Netdisk:
+
+`/CircuitNet-N28/raw_data/LEF&DEF/circuitnet.lef`

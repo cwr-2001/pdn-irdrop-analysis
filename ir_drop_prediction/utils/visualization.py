@@ -1,5 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
-
 import os
 import os.path as osp
 

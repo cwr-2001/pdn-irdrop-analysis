@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """Compare deploy backends on a single feature .npy (latency + numeric drift)."""
 
 import argparse

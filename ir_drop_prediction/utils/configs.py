@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """Argument parser for IR-Drop tasks (irdrop_mavi*).
 
 Task names select dataset defaults, model type, and loss settings. Use with

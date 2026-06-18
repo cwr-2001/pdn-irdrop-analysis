@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """Deployment utilities for IR-drop surrogate models.
 
 Public API:

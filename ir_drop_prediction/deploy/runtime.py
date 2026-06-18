@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """Deployment inference runtimes (PyTorch / TorchScript / compile / FP16 / CUDA Graph)."""
 
 from __future__ import annotations

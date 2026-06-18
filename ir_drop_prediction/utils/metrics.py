@@ -1,5 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
-
 from functools import wraps
 from inspect import getfullargspec
 

@@ -1,5 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
-
 import copy
 import os.path as osp
 from typing import Optional, Tuple, Union

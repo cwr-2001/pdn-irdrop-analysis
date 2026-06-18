@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 # Revised: fixed dim-alignment, multi-channel Sobel, weight normalisation,
 #          opt.copy() in build_loss, and tightened hotspot defaults.
 

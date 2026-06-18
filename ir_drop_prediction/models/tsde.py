@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """MAVI_TSDE: Temporal-Spatial Dual-Encoder (TSDE + TSAF).
 
 Paper structure:

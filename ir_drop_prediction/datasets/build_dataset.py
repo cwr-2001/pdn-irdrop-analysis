@@ -1,5 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
-
 import torch
 from torch.utils.data import DataLoader
 import datasets

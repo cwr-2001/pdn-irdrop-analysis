@@ -1,4 +1,3 @@
-# Copyright 2022 CircuitNet. All rights reserved.
 """Full test-set evaluation for deployed IR-drop models."""
 
 import argparse
