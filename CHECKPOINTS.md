@@ -2,15 +2,8 @@
 
 汇总各 IR-Drop 实验的最优 epoch 与 NRMS/SSIM 等指标，便于从 `checkpoints/` 选取权重。指标来自 `train.log` 中 Test Epoch 记录；部分实验另有 FP16 部署验证。
 
-> **权重位置**：`checkpoints/`（约 1.7 GB，已在 `.gitignore` 中）  
-> **下载方式**：从 [GitHub Release v1.0.0](https://github.com/cwr-2001/pdn-irdrop-analysis/releases/tag/v1.0.0) 下载 `checkpoints-v1.0.0.tar.gz`，解压到仓库根目录：
->
-> ```bash
-> cd CircuitNet-IRDrop
-> curl -L -o checkpoints.tar.gz \
->   https://github.com/cwr-2001/pdn-irdrop-analysis/releases/download/v1.0.0/checkpoints-v1.0.0.tar.gz
-> tar -xzf checkpoints.tar.gz -C checkpoints/
-> ```
+> **权重位置**：`checkpoints/`（约 1.7 GB，已在 `.gitignore` 中，未随 Release 分发）  
+> **获取方式**：请从本地训练产物或作者提供的网盘获取；指标与文件名对照见下文表格。
 
 ---
 

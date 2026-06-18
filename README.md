@@ -75,16 +75,7 @@ python preprocess_scripts/generate_training_set.py \
 
 ### 4. 获取 checkpoint
 
-从 [Release v1.0.0](https://github.com/cwr-2001/pdn-irdrop-analysis/releases/tag/v1.0.0) 下载权重包，或手动将 `.pth` 放入 `checkpoints/`：
-
-```bash
-mkdir -p checkpoints
-curl -L -o /tmp/checkpoints.tar.gz \
-  https://github.com/cwr-2001/pdn-irdrop-analysis/releases/download/v1.0.0/checkpoints-v1.0.0.tar.gz
-tar -xzf /tmp/checkpoints.tar.gz -C checkpoints/
-```
-
-文件名与指标对照见 [CHECKPOINTS.md](CHECKPOINTS.md)。
+将训练好的 `.pth` 权重放入 `checkpoints/`（已在 `.gitignore` 中，v1.0.0 Release 仅含源码）。文件名与指标对照见 [CHECKPOINTS.md](CHECKPOINTS.md)。
 
 ### 5. 测试
 
