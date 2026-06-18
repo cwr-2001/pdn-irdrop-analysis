@@ -26,8 +26,11 @@ bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2  # N14 ★
 
 ## 不含内容
 
-- **模型权重**：未随 Release 分发，请本地训练或联系作者获取
 - **CircuitNet 数据集**：需从 [CircuitNet 官网](https://circuitnet.github.io/intro/download.html) 下载
+
+## 模型权重（单独下载）
+
+权重未随 GitHub Release 打包，请从 [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) 下载 `.pth` 文件至 `checkpoints/`。
 
 ## 快速开始
 
@@ -35,7 +38,7 @@ bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2  # N14 ★
 git clone git@github.com:cwr-2001/pdn-irdrop-analysis.git
 cd pdn-irdrop-analysis
 pip install -r requirements.txt
-# 下载 CircuitNet 数据到 data/，权重到 checkpoints/
+# CircuitNet data -> data/; checkpoints -> https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS
 cd ir_drop_prediction
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only
 ```

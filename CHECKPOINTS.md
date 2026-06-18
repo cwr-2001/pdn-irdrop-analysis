@@ -2,8 +2,8 @@
 
 汇总各 IR-Drop 实验的最优 epoch 与 NRMS/SSIM 等指标，便于从 `checkpoints/` 选取权重。指标来自 `train.log` 中 Test Epoch 记录；部分实验另有 FP16 部署验证。
 
-> **权重位置**：`checkpoints/`（约 1.7 GB，已在 `.gitignore` 中，未随 Release 分发）  
-> **获取方式**：请从本地训练产物或作者提供的网盘获取；指标与文件名对照见下文表格。
+> **Location**: `checkpoints/` (~1.7 GB, gitignored, not bundled in the repo)  
+> **Download**: [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) — copy the `.pth` files into `checkpoints/`. See the table below for filenames and metrics.
 
 ---
 

@@ -36,6 +36,10 @@ python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only --cpu
 
 `IRDropDataset` loads samples as `(1, C, 256, 256)` tensors.
 
+## Checkpoints
+
+Pretrained weights are hosted on [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS). Download the `.pth` files into `../checkpoints/` before running `--test_only` or deployment scripts.
+
 ## Directory Layout
 
 ```

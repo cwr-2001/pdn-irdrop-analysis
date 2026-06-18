@@ -84,7 +84,14 @@ Output: `data/IR_Drop_m1_m8/{feature,label}/`.
 
 ### 4. Checkpoints
 
-Place trained `.pth` weights in `checkpoints/` (gitignored; v1.0.0 release is source-only). See [CHECKPOINTS.md](CHECKPOINTS.md) for filenames and metrics.
+Pretrained weights (~1.7 GB) are **not** in git. Download from [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) and place the `.pth` files under `checkpoints/`:
+
+```bash
+mkdir -p checkpoints
+# Download *.pth from Google Drive into checkpoints/
+```
+
+See [CHECKPOINTS.md](CHECKPOINTS.md) for filenames and metrics.
 
 ### 5. Test
 
