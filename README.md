@@ -28,8 +28,8 @@ CircuitNet-IRDrop/
 ├── feature_extraction/               # features from DEF/LEF
 │   ├── process_data.py               # power + layout + IR labels
 │   └── pdn/                          # PDN geometry grids (M1/M6/M8/TM2)
-├── checkpoints/                      # best weights (see CHECKPOINTS.md, not in git)
-├── CHECKPOINTS.md                    # model selection and metrics
+├── checkpoints/                      # pretrained weights (see checkpoints/README.md)
+│   └── README.md                     # Google Drive download link
 └── requirements.txt
 ```
 
@@ -84,14 +84,14 @@ Output: `data/IR_Drop_m1_m8/{feature,label}/`.
 
 ### 4. Checkpoints
 
-Pretrained weights (~1.7 GB) are **not** in git. Download from [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) and place the `.pth` files under `checkpoints/`:
+Pretrained weights are **not** in git. Download from [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) and place the `.pth` files under `checkpoints/`:
 
 ```bash
 mkdir -p checkpoints
-# Download *.pth from Google Drive into checkpoints/
+# N28_M1_M8.pth, N28_M1_M6.pth, N14_M1_TM2.pth, N14_M1_M6.pth
 ```
 
-See [CHECKPOINTS.md](CHECKPOINTS.md) for filenames and metrics.
+See [checkpoints/README.md](checkpoints/README.md) for the file-to-config mapping.
 
 ### 5. Test
 
@@ -120,12 +120,12 @@ Logs and checkpoints go to `save_path` in the JSON (e.g. `work_dir/mavi_tsde_m1_
 
 | Scenario | Method | NRMS ↓ | Weight file |
 |----------|--------|--------|-------------|
-| **N28 best** | MAVI_TSDE + M1+M8 | 0.0793 | `mavi_tsde_m1_m8_n28.pth` |
-| **N14 best** | MAVI_TSDE + M1+TM2 | 0.1343 | `mavi_tsde_tm2_n14.pth` |
-| N28 baseline | MAVI_TSDE Layout 26ch | 0.0824 | `mavi_tsde_layout_n28.pth` |
-| N28 Attention | MAVI_Attention | 0.1007 | `mavi_attention_n28.pth` |
+| **N28 best** ★ | MAVI_TSDE + M1+M8 | 0.0793 | `N28_M1_M8.pth` |
+| **N14 best** ★ | MAVI_TSDE + M1+TM2 | 0.1343 | `N14_M1_TM2.pth` |
+| N28 variant | MAVI_TSDE + M1+M6 | 0.0792 | `N28_M1_M6.pth` |
+| N14 variant | MAVI_TSDE + M1+M6 | 0.1541 | `N14_M1_M6.pth` |
 
-Full comparison: [CHECKPOINTS.md](CHECKPOINTS.md).
+All four weights are on [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS). Details: [checkpoints/README.md](checkpoints/README.md).
 
 ## Deployment
 
@@ -135,24 +135,24 @@ cd ir_drop_prediction
 # Full test-set eval (FP16)
 python deploy/test_eval.py \
   --arg_file configs/mavi_tsde_m1_m8_n28.json \
-  --pretrained ../checkpoints/mavi_tsde_m1_m8_n28.pth \
+  --pretrained ../checkpoints/N28_M1_M8.pth \
   --backend fp16
 
 # Export TorchScript / ONNX
 python deploy/export.py \
   --arg_file configs/mavi_tsde_m1_m8_n28.json \
-  --pretrained ../checkpoints/mavi_tsde_m1_m8_n28.pth
+  --pretrained ../checkpoints/N28_M1_M8.pth
 
 # Single-sample latency across backends
 python deploy/benchmark.py \
   --arg_file configs/mavi_tsde_m1_m8_n28.json \
-  --pretrained ../checkpoints/mavi_tsde_m1_m8_n28.pth \
+  --pretrained ../checkpoints/N28_M1_M8.pth \
   --feature /path/to/sample_feature.npy
 
 # Single file or CSV-list inference
 python deploy/infer.py \
   --arg_file configs/mavi_tsde_m1_m8_n28.json \
-  --pretrained ../checkpoints/mavi_tsde_m1_m8_n28.pth \
+  --pretrained ../checkpoints/N28_M1_M8.pth \
   --feature /path/to/sample_feature.npy \
   --out_dir deploy_outputs
 ```

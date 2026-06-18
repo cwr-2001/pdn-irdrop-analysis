@@ -1,7 +1,8 @@
 # Preset Configuration Reference
 
 Load any preset with `python main.py --arg_file configs/<name>.json`.  
-Before testing, set `dataroot` and `pretrained` to local paths.
+Before testing, set `dataroot` and `pretrained` to local paths.  
+Pretrained weights: [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) → `checkpoints/` (see [checkpoints/README.md](../../checkpoints/README.md)).
 
 ## N28 (CircuitNet-N28, 3164 test samples)
 

@@ -1,7 +1,7 @@
 {
     "task": "irdrop_mavi_tsde",
     "save_path": "work_dir/mavi_tsde_tm2_n14",
-    "pretrained": "checkpoints/mavi_tsde_tm2_n14.pth",
+    "pretrained": "checkpoints/N14_M1_TM2.pth",
     "max_epochs": 200,
     "checkpoint_epoch_freq": 5,
     "eval_epoch_freq": 5,

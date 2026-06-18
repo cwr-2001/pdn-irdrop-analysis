@@ -20,7 +20,7 @@ python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json
 
 # Test only (test_only=true in JSON or --test_only on CLI)
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only \
-  --pretrained ../checkpoints/mavi_tsde_m1_m8_n28.pth
+  --pretrained ../checkpoints/N28_M1_M8.pth
 
 # Override any JSON field from the CLI
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only --cpu
