@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Training artifacts (regenerated locally)
+ir_drop_prediction/work_dir/
+**/train.log
+**/test.log
+**/*.pid
+**/.ipynb_checkpoints/
+
+# Data (download separately from CircuitNet)
+data/
+*.npy
+*.npz
+
+# Checkpoints (~2GB total; use Git LFS or release assets)
+checkpoints/*.pth
+checkpoints/*.pt
+
+# OS
+.DS_Store
+Thumbs.db

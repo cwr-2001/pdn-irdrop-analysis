@@ -1,0 +1,38 @@
+{
+    "task": "irdrop_mavi_attention",
+    "save_path": "work_dir/mavi_attention_n28",
+    "pretrained": "checkpoints/mavi_attention_n28.pth",
+    "max_epochs": 200,
+    "checkpoint_epoch_freq": 3,
+    "eval_epoch_freq": 5,
+    "test_only": true,
+    "arg_file": null,
+    "cpu": false,
+    "dataroot": "./data/IR_drop",
+    "ann_file_train": "./files/train_N28.csv",
+    "ann_file_test": "./files/test_N28.csv",
+    "dataset_type": "IRDropDataset",
+    "batch_size": 16,
+    "aug_pipeline": [
+        "Flip"
+    ],
+    "model_type": "MAVI_Attention",
+    "in_channels": 1,
+    "out_channels": 4,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "loss_type": "IRDropHybridLoss",
+    "loss_weight": 100.0,
+    "hotspot_alpha": 0.5,
+    "hotspot_gamma": 1.0,
+    "edge_weight": 0.1,
+    "hotspot_start_epoch": 15,
+    "hotspot_ramp_epochs": 80,
+    "eval_metric": [
+        "NRMS",
+        "SSIM",
+        "NMAE",
+        "R2"
+    ],
+    "threshold": 0.9885
+}
