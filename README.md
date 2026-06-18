@@ -17,7 +17,7 @@
 
 ```
 CircuitNet-IRDrop/
-├── routability_ir_drop_prediction/   # 训练 / 测试 / 部署（主入口）
+├── ir_drop_prediction/               # 训练 / 测试 / 部署（主入口）
 │   ├── main.py                       # 推荐入口
 │   ├── configs/                      # 预设 JSON 配置（见 configs/README.md）
 │   ├── models/                       # MAVI 系列网络
@@ -64,7 +64,7 @@ bash feature_extraction/pdn/run_m1_m8_pipeline.sh
 若已有解压后的 `*_features_decompressed/`，可执行：
 
 ```bash
-cd routability_ir_drop_prediction
+cd ir_drop_prediction
 python preprocess_scripts/generate_training_set.py \
   --task IR_Drop_m1_m8 \
   --data_path ../data \
@@ -75,12 +75,21 @@ python preprocess_scripts/generate_training_set.py \
 
 ### 4. 获取 checkpoint
 
-将权重放入 `checkpoints/`（已在 `.gitignore` 中）。文件名与指标对照见 [CHECKPOINTS.md](CHECKPOINTS.md)。
+从 [Release v1.0.0](https://github.com/cwr-2001/pdn-irdrop-analysis/releases/tag/v1.0.0) 下载权重包，或手动将 `.pth` 放入 `checkpoints/`：
+
+```bash
+mkdir -p checkpoints
+curl -L -o /tmp/checkpoints.tar.gz \
+  https://github.com/cwr-2001/pdn-irdrop-analysis/releases/download/v1.0.0/checkpoints-v1.0.0.tar.gz
+tar -xzf /tmp/checkpoints.tar.gz -C checkpoints/
+```
+
+文件名与指标对照见 [CHECKPOINTS.md](CHECKPOINTS.md)。
 
 ### 5. 测试
 
 ```bash
-cd routability_ir_drop_prediction
+cd ir_drop_prediction
 
 # N28 主模型（MAVI_TSDE + M1+M8，NRMS 0.0793）
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only
@@ -114,7 +123,7 @@ python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json
 ## 部署
 
 ```bash
-cd routability_ir_drop_prediction
+cd ir_drop_prediction
 
 # 全测试集评测（FP16）
 python deploy/test_eval.py \
@@ -150,13 +159,13 @@ python deploy/infer.py \
 | `irdrop_mavi_dual` | MAVI_Dual | 双分支变体 |
 | `irdrop_mavi_tsde` | MAVI_TSDE | `configs/mavi_tsde_*.json` |
 
-各 JSON 字段说明见 [`routability_ir_drop_prediction/configs/README.md`](routability_ir_drop_prediction/configs/README.md)。
+各 JSON 字段说明见 [`ir_drop_prediction/configs/README.md`](ir_drop_prediction/configs/README.md)。
 
 ## 延伸阅读
 
-- 模块使用说明：[`routability_ir_drop_prediction/README.md`](routability_ir_drop_prediction/README.md)
+- 模块使用说明：[`ir_drop_prediction/README.md`](ir_drop_prediction/README.md)
 - PDN 特征提取：[`feature_extraction/pdn/README.md`](feature_extraction/pdn/README.md)
-- 实验框架分析：[`routability_ir_drop_prediction/docs/MAVI_M1_FOLLOWPIN_FRAMEWORK.md`](routability_ir_drop_prediction/docs/MAVI_M1_FOLLOWPIN_FRAMEWORK.md)
+- 实验框架分析：[`ir_drop_prediction/docs/MAVI_M1_FOLLOWPIN_FRAMEWORK.md`](ir_drop_prediction/docs/MAVI_M1_FOLLOWPIN_FRAMEWORK.md)
 
 ## 引用
 

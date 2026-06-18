@@ -2,7 +2,15 @@
 
 汇总各 IR-Drop 实验的最优 epoch 与 NRMS/SSIM 等指标，便于从 `checkpoints/` 选取权重。指标来自 `train.log` 中 Test Epoch 记录；部分实验另有 FP16 部署验证。
 
-> **权重位置**：`checkpoints/`（约 1.7 GB，已在 `.gitignore` 中；建议通过 Release 或网盘分发）
+> **权重位置**：`checkpoints/`（约 1.7 GB，已在 `.gitignore` 中）  
+> **下载方式**：从 [GitHub Release v1.0.0](https://github.com/cwr-2001/pdn-irdrop-analysis/releases/tag/v1.0.0) 下载 `checkpoints-v1.0.0.tar.gz`，解压到仓库根目录：
+>
+> ```bash
+> cd CircuitNet-IRDrop
+> curl -L -o checkpoints.tar.gz \
+>   https://github.com/cwr-2001/pdn-irdrop-analysis/releases/download/v1.0.0/checkpoints-v1.0.0.tar.gz
+> tar -xzf checkpoints.tar.gz -C checkpoints/
+> ```
 
 ---
 
@@ -69,7 +77,7 @@ N14 迁移
 ## 使用示例
 
 ```bash
-cd routability_ir_drop_prediction
+cd ir_drop_prediction
 
 # 测试 N28 主模型（先在 JSON 中设置 dataroot）
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only
