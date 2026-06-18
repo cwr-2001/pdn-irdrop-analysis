@@ -176,11 +176,6 @@ JSON field reference: [`ir_drop_prediction/configs/README.md`](ir_drop_predictio
 ## Citation
 
 ```bibtex
-@inproceedings{circuitnet,
-  title={CircuitNet: A Generic Neural Network Framework towards Agile Chip Design Automation},
-  booktitle={DAC},
-  year={2023}
-}
 ```
 
 ## License
