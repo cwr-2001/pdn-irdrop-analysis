@@ -1,6 +1,6 @@
 # Preset Configuration Reference
 
-Load any preset with `python main.py --arg_file configs/<name>.json`.  
+Load any preset with `python main.py --config configs/<name>.json` (alias `--arg_file`).  
 Before testing, set `dataroot` and `pretrained` to local paths.  
 Pretrained weights: [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS) → `checkpoints/` (see [checkpoints/README.md](../../checkpoints/README.md)).
 
@@ -8,6 +8,8 @@ Pretrained weights: [Google Drive](https://drive.google.com/drive/folders/1XASOb
 
 | File | Model | Input features | Notes |
 |------|-------|----------------|-------|
+| `irdrop_m1_m6_6s20t_n28.json` | MAVI_TSDE | M1 + M6, 6 spatial + 20 temporal | 6s20t training preset |
+| `irdrop_m1_m8_6s20t_n28.json` | MAVI_TSDE | M1 + M8, 6 spatial + 20 temporal | 6s20t training preset |
 | `mavi_tsde_m1_m8_n28.json` | MAVI_TSDE | M1 + M8_m1mask + power (26ch) | **N28 main model**, NRMS 0.0793 |
 | `mavi_tsde_m1_m6_n28.json` | MAVI_TSDE | M1 + M6_m1mask + power | M6 variant, metrics close to M8 |
 | `mavi_tsde_m1_n28.json` | MAVI_TSDE | M1 + power (25ch) | M1 PDN only |
@@ -40,7 +42,7 @@ Annotation CSVs: `files/train_N14.csv`, `files/test_N14.csv`.
 
 | Field | Meaning |
 |-------|---------|
-| `task` | e.g. `irdrop_mavi_tsde`; selects default arg group in `configs.py` |
+| `task` | e.g. `irdrop_mavi_tsde`; base template in `irdrop_mavi_tsde.json` |
 | `test_only` | `true` runs test-set evaluation only |
 | `dataroot` | Root with `feature/` and `label/` subdirectories |
 | `pretrained` | `.pth` path for testing |
