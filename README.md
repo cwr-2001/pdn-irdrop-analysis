@@ -98,10 +98,10 @@ See [checkpoints/README.md](checkpoints/README.md) for the file-to-config mappin
 ```bash
 cd ir_drop_prediction
 
-# N28 main model (MAVI_TSDE + M1+M8, NRMS 0.0793)
+# N28 main model (MAVI_TSDE + M1+M8)
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only
 
-# N14 best (MAVI_TSDE + M1+TM2, NRMS 0.1343)
+# N14 best (MAVI_TSDE + M1+TM2)
 python main.py --arg_file configs/mavi_tsde_tm2_n14.json --test_only
 ```
 
