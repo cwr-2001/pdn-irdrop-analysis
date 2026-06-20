@@ -54,10 +54,10 @@ Download IR-Drop feature packages from the [CircuitNet website](https://circuitn
 **Recommended** (matches best models):
 
 ```bash
-# N28 ★ M1+M8 (NRMS 0.0793)
+# N28 ★ M1+M8
 bash feature_extraction/pdn/run_pipeline.sh pack n28_m1_m8
 
-# N14 ★ M1+TM2 (NRMS 0.1343)
+# N14 ★ M1+TM2
 bash feature_extraction/pdn/run_pipeline.sh pack n14_m1_tm2
 ```
 
@@ -118,12 +118,10 @@ Logs and checkpoints go to `save_path` in the JSON (e.g. `work_dir/mavi_tsde_m1_
 
 ## Recommended Models
 
-| Scenario | Method | NRMS ↓ | Weight file |
-|----------|--------|--------|-------------|
-| **N28 best** ★ | MAVI_TSDE + M1+M8 | 0.0793 | `N28_M1_M8.pth` |
-| **N14 best** ★ | MAVI_TSDE + M1+TM2 | 0.1343 | `N14_M1_TM2.pth` |
-| N28 variant | MAVI_TSDE + M1+M6 | 0.0792 | `N28_M1_M6.pth` |
-| N14 variant | MAVI_TSDE + M1+M6 | 0.1541 | `N14_M1_M6.pth` |
+| Scenario | Method | Weight file |
+|----------|--------|-------------|
+| **N28 best** ★ | MAVI_TSDE + M1+M8 | `N28_M1_M8.pth` |
+| **N14 best** ★ | MAVI_TSDE + M1+TM2 | `N14_M1_TM2.pth` |
 
 All four weights are on [Google Drive](https://drive.google.com/drive/folders/1XASObE39uaO1KNJmVd_NYTBPWkAdyygS). Details: [checkpoints/README.md](checkpoints/README.md).
 
