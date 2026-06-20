@@ -6,7 +6,7 @@ An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR
 
 | Capability | Description |
 |------------|-------------|
-| Models | `MAVI` / `MAVI_Attention` / `MAVI_Dual` / `MAVI_TSDE` |
+| Models | `TSDE` |
 | PDN features | M1 FOLLOWPIN, M6/M8 STRIPE, TM2 (M1-masked variants) |
 | Datasets | CircuitNet-N28 (3164 test samples), CircuitNet-N14 (~3500 test samples) |
 | Deployment | PyTorch / FP16 / `torch.compile` / CUDA Graph / TorchScript / ONNX |
@@ -20,7 +20,7 @@ CircuitNet-IRDrop/
 ├── ir_drop_prediction/               # train / test / deploy (main entry)
 │   ├── main.py                       # recommended entry point
 │   ├── configs/                      # preset JSON configs (see configs/README.md)
-│   ├── models/                       # MAVI-family networks
+│   ├── models/                       # TSDE networks
 │   ├── datasets/                     # IRDropDataset
 │   ├── deploy/                       # inference, export, benchmarking
 │   ├── files/                        # train/test CSV annotations
