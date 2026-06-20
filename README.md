@@ -1,6 +1,6 @@
 # CircuitNet IR-Drop Prediction
 
-An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR-Drop (power grid voltage drop) prediction**, focused on MAVI-family models and PDN geometry features, with training, evaluation, and FP16/TorchScript deployment.
+An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR-Drop (power grid voltage drop) prediction**, focused on PDN geometry features, with training, evaluation, and FP16/TorchScript deployment.
 
 ## Overview
 
@@ -154,15 +154,6 @@ python deploy/infer.py \
   --feature /path/to/sample_feature.npy \
   --out_dir deploy_outputs
 ```
-
-## Tasks and Configs
-
-| `task` (configs.py) | Model | Example config |
-|---------------------|-------|----------------|
-| `irdrop_mavi` | MAVI | official layout baseline |
-| `irdrop_mavi_attention` | MAVI_Attention | `configs/mavi_attention_n28.json` |
-| `irdrop_mavi_dual` | MAVI_Dual | dual-branch variant |
-| `irdrop_mavi_tsde` | MAVI_TSDE | `configs/mavi_tsde_*.json` |
 
 JSON field reference: [`ir_drop_prediction/configs/README.md`](ir_drop_prediction/configs/README.md).
 
