@@ -9,7 +9,6 @@ Pretrained weights: [Google Drive](https://drive.google.com/drive/folders/1XASOb
 | File | Model | Input features | Notes |
 |------|-------|----------------|-------|
 | `irdrop_m1_m8_6s20t_n28.json` | MAVI_TSDE | M1 + M8, 6 spatial + 20 temporal | 6s20t training preset |
-| `irdrop_m1_5s20t_n28.json` | MAVI_TSDE | M1 + power, 5 spatial + 20 temporal | 5s20t training preset |
 
 **Data directory** (after packing): `./data/IR_Drop_m1_m8` (6s20t), `./data/IR_drop` (5s20t)  
 Annotation CSVs: `files/train_N28.csv`, `files/test_N28.csv`.

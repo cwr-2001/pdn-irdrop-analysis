@@ -102,7 +102,7 @@ cd ir_drop_prediction
 python main.py --arg_file configs/mavi_tsde_m1_m8_n28.json --test_only
 
 # N14 best (MAVI_TSDE + M1+TM2)
-python main.py --arg_file configs/mavi_tsde_tm2_n14.json --test_only
+python main.py --arg_file configs/irdrop_m1_tm2_6s20t_n14.json --test_only
 ```
 
 Set `dataroot` in each JSON to your local data path; point `pretrained` to a file under `checkpoints/`.
