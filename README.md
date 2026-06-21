@@ -47,7 +47,7 @@ pip install -r requirements.txt
 
 Download IR-Drop feature packages from the [CircuitNet website](https://circuitnet.github.io/intro/download.html) and extract under `data/`.
 
-### 2. Extract PDN features (optional, for M1/M6/M8/TM2 experiments)
+### 2. Extract PDN features (optional, for M1/M8/TM2 experiments)
 
 **Recommended** (matches best TSDE models):
 
