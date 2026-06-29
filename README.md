@@ -1,4 +1,4 @@
-# CircuitNet IR-Drop Prediction
+# IR-Drop Prediction
 
 An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR-Drop (power grid voltage drop) prediction**, built on the **TSDE** (Temporal-Spatial Dual-Encoder) architecture with PDN geometry features, training, evaluation, and FP16/TorchScript deployment.
 
