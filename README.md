@@ -6,7 +6,7 @@ An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR
 
 | Capability | Description |
 |------------|-------------|
-| Model | **TSDE**  — spatial + temporal dual-encoder with TSAF fusion |
+| Model | **TSDE** |
 | PDN features | M1 FOLLOWPIN, M8 STRIPE, TM2 STRIPE |
 | Datasets | CircuitNet-N28 (3164 test samples), CircuitNet-N14 (~3500 test samples) |
 | Deployment | PyTorch / FP16 / `torch.compile` / CUDA Graph / TorchScript / ONNX |
