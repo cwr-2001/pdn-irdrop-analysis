@@ -20,7 +20,7 @@ CircuitNet-IRDrop/
 ├── ir_drop_prediction/               # train / test / deploy (main entry)
 │   ├── main.py                       # recommended entry point
 │   ├── configs/                      # TSDE preset JSON configs (see configs/README.md)
-│   ├── models/                       # TSDE network (MAVI_TSDE)
+│   ├── models/                       # TSDE network
 │   ├── datasets/                     # IRDropDataset
 │   ├── deploy/                       # inference, export, benchmarking
 │   ├── files/                        # train/test CSV annotations
