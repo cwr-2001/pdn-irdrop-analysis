@@ -45,7 +45,7 @@ pip install -r requirements.txt
 
 ### 1. Download data
 
-Download IR-Drop feature packages from the [CircuitNet website](https://circuitnet.github.io/intro/download.html) and extract under `data/`.
+Download IR-Drop feature packages from the [CircuitNet website](https://circuitnet.github.io/intro/download.html) and extract under `data/`. At the same time, we have also provided the processed N28 dataset. (Link: https://pan.baidu.com/s/1-agaLZtd5nl4C5_0dD0Qzg?pwd=67vb  Extraction code: 67vb)
 
 ### 2. Extract PDN features (optional, for M1/M8/TM2 experiments)
 
