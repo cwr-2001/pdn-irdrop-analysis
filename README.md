@@ -8,7 +8,7 @@ An extension of the [CircuitNet](https://circuitnet.github.io/) dataset for **IR
 |------------|-------------|
 | Model | **TSDE** |
 | PDN features | M1 FOLLOWPIN, M8 STRIPE, TM2 STRIPE |
-| Datasets | CircuitNet-N28 (3164 test samples), CircuitNet-N14 (~3500 test samples) |
+| Datasets | CircuitNet-N28, CircuitNet-N14 |
 | Deployment | PyTorch / FP16 / `torch.compile` / CUDA Graph / TorchScript / ONNX |
 
 > This repository keeps IR-Drop code only; congestion, DRC, and net-delay tasks have been removed. All training, evaluation, and deployment presets use **TSDE**.
